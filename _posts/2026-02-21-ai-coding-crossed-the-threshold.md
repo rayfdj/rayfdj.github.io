@@ -62,7 +62,7 @@ Your full-time CTO is probably already thinking about this. But they can't push 
 
 Your CTO needs your support! There's a reason Jamie Dimon [pulled AI out of JPMorgan's technology org entirely](https://www.constellationr.com/blog-news/insights/jpmorgan-chases-dimon-ai-data-cybersecurity-and-managing-tech-shifts). His words: "We took AI and data out of technology. It's too important." He made it a leadership priority.
 
-## The Objections You'll Hear
+## Some Objections to Expect
 
 When you bring this up internally, expect pushback. Some of it will be legitimate. Some of it won't be. Most objections come from a good place, and it's worth keeping this in mind. People aren't being difficult for the sake of being difficult. Many appear so because they genuinely care.
 
