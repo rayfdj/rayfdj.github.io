@@ -1,0 +1,3 @@
+{% if page.comments and jekyll.environment == "production" %}
+<script defer src="{{ '/assets/js/giscus.js' | relative_url }}"></script>
+{% endif %}

@@ -1,5 +1,24 @@
 {% assign locale = include.locale | default: site.locale %}
 <meta charset="utf-8">
+{% assign use_giscus = false %}
+{% if jekyll.environment == 'production' and page.comments and site.comments.provider == 'giscus' %}
+  {% assign use_giscus = true %}
+{% endif %}
+{% comment %}Keep these paths in sync with the SRI-pinned MathJax script in head/custom.html.{% endcomment %}
+{% assign mathjax_cdn = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/" %}
+{% assign stix_cdn = "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-stix2-font@4.1.3/" %}
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  base-uri 'none';
+  form-action 'none';
+  script-src 'self'{% if page.mathjax %} {{ mathjax_cdn }} {{ stix_cdn }}{% endif %}{% if use_giscus %} https://giscus.app/client.js{% endif %};
+  style-src 'self' 'unsafe-inline'{% if use_giscus %} https://giscus.app/default.css{% endif %};
+  font-src 'self'{% if page.mathjax %} {{ stix_cdn }}{% endif %};
+  img-src 'self' data:;
+  connect-src 'self'{% if page.mathjax %} {{ mathjax_cdn }}sre/mathmaps/{% endif %};
+  worker-src {% if page.mathjax %}blob:{% else %}'none'{% endif %};
+  {% if use_giscus %}frame-src https://giscus.app;{% endif %}
+">
 
 {% include seo.html locale=locale %}
 
@@ -10,12 +29,7 @@
 {%- comment %} https://docs.google.com/presentation/d/1rmxwWa9P6_xHqonmh5ONXRS-jPc5XKbnv99Rjkhe04s/present {% endcomment -%}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  {% if site.enable_copy_code_button -%}
-    window.enable_copy_code_button = true;
-  {%- endif %}
-</script>
+<script src="{{ '/assets/js/init.js' | relative_url }}"{% if site.enable_copy_code_button %} data-copy-code{% endif %}></script>
 
 <meta name="theme-color" content="#f5f1e8">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
