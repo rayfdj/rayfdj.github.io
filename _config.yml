@@ -44,6 +44,9 @@ comments:
     crossorigin: "anonymous"
 
 # Build Settings
+sass:
+  sourcemap: development
+
 markdown: kramdown
 highlighter: rouge
 
